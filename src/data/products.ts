@@ -1,0 +1,885 @@
+export type CategoryId =
+  | 'kashk'
+  | 'kashkam'
+  | 'lime-juice'
+  | 'herbal-extracts'
+  | 'canned-food'
+  | 'sour-grape'
+  | 'vinegar'
+  | 'syrup'
+  | 'pomegranate'
+  | 'reshte'
+  | 'animal-oil';
+
+export type ProductShapeType =
+  | 'jar'
+  | 'square-bottle'
+  | 'round-bottle'
+  | 'can'
+  | 'pouch'
+  | 'box';
+
+const PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+export function toPersianDigits(input: string): string {
+  return input.replace(/\d/g, (d) => PERSIAN_DIGITS[Number(d)] ?? d);
+}
+
+export function formatWeight(
+  weight: string,
+  lang: 'fa' | 'en' | 'ar' | 'ru' | 'de'
+): string {
+  if (lang === 'en') return weight.toUpperCase();
+  if (lang === 'ar') {
+    return weight
+      .replace(/\s*&\s*/g, ' و ')
+      .replace(/\s*g\b/gi, ' جم')
+      .replace(/\s*cc\b/gi, ' مل');
+  }
+  if (lang === 'ru') {
+    return weight
+      .replace(/\s*&\s*/g, ' и ')
+      .replace(/\s*g\b/gi, ' г')
+      .replace(/\s*cc\b/gi, ' мл');
+  }
+  if (lang === 'de') {
+    return weight.replace(/\s*cc\b/gi, ' ml').replace(/\s*g\b/gi, ' g');
+  }
+  const normalized = weight
+    .replace(/\s*&\s*/g, ' و ')
+    .replace(/\s*g\b/gi, ' گرم')
+    .replace(/\s*cc\b/gi, ' سی‌سی');
+  return toPersianDigits(normalized);
+}
+
+export interface CategoryMeta {
+  id: CategoryId;
+  en: string;
+  fa: string;
+  accent: string;
+}
+
+export interface ProductItem {
+  id: string;
+  category: CategoryId;
+  nameEn: string;
+  nameFa: string;
+  weight: string;
+  packaging: string;
+  packagingFa: string;
+  image: string;
+  accent: string;
+  shapeType: ProductShapeType;
+  notesEn: string;
+  notesFa: string;
+  pairingEn: string;
+  pairingFa: string;
+}
+
+export interface ShowcaseChapter {
+  id: string;
+  chapterNumFa: string;
+  chapterNumEn: string;
+  eyebrowFa: string;
+  eyebrowEn: string;
+  titleFa: string;
+  titleEn: string;
+  storyFa: string;
+  storyEn: string;
+  highlightsFa: string[];
+  highlightsEn: string[];
+  ritualTitleFa: string;
+  ritualTitleEn: string;
+  ritualFa: string;
+  ritualEn: string;
+  variantIds: string[];
+  reverseLayout?: boolean;
+}
+
+export const CATEGORIES: CategoryMeta[] = [
+  { id: 'kashk', en: 'Liquid Kashk', fa: 'کشک پاستوریزه', accent: '#887050' },
+  { id: 'kashkam', en: 'Kashkam Snacks', fa: 'کشکام (تنقلاتی)', accent: '#E02020' },
+  { id: 'lime-juice', en: 'Lime Juice', fa: 'آبلیمو طبیعی', accent: '#887050' },
+  { id: 'pomegranate', en: 'Pomegranate Paste', fa: 'رب و سس انار', accent: '#E02020' },
+  { id: 'herbal-extracts', en: 'Herbal Extracts', fa: 'عرقیات گیاهی', accent: '#887050' },
+  { id: 'sour-grape', en: 'Sour Grape Juice', fa: 'آبغوره طبیعی', accent: '#887050' },
+  { id: 'vinegar', en: 'Vinegar', fa: 'سرکه طبیعی', accent: '#E02020' },
+  { id: 'syrup', en: 'Traditional Syrup', fa: 'شربت سکنجبین', accent: '#887050' },
+  { id: 'canned-food', en: 'Canned Food', fa: 'کنسروجات', accent: '#E02020' },
+  { id: 'reshte', en: 'Reshte (Aush)', fa: 'رشته آش و پلو', accent: '#887050' },
+  { id: 'animal-oil', en: 'Animal Oil', fa: 'روغن حیوانی', accent: '#887050' },
+];
+
+export const PRODUCTS: ProductItem[] = [
+  // 1. Liquid Kashk
+  {
+    id: 'kashk-glass-470',
+    category: 'kashk',
+    nameEn: 'Traditional Kashk — Glass Jar 470g',
+    nameFa: 'کشک سنتی شیشه‌ای ۴۷۰ گرمی',
+    weight: '470 g',
+    packaging: 'Vacuum Flint Glass Jar',
+    packagingFa: 'بطری شیشه‌ای وکیوم',
+    image: './assets/somayeh/img_1604916900_1.webp',
+    accent: '#887050',
+    shapeType: 'jar',
+    notesEn: 'Iran’s pioneering industrial pasteurized liquid whey with thick velvety texture and authentic savory character.',
+    notesFa: 'پرچم‌دار سمیه؛ نخستین کشک مایع پاستوریزه صنعتی ایران با بافت غلیظ، مخملی و طعم اصیل سنتی.',
+    pairingEn: 'Essential topping for Kashk-e Bademjan, Ash Reshteh, and gourmet dips.',
+    pairingFa: 'ایده‌آل برای کشک بادمجان، آش رشته، حلیم بادمجان و دیپ‌های سنتی.',
+  },
+  {
+    id: 'kashk-glass-230',
+    category: 'kashk',
+    nameEn: 'Traditional Kashk — Glass Jar 230g',
+    nameFa: 'کشک سنتی شیشه‌ای ۲۳۰ گرمی',
+    weight: '230 g',
+    packaging: 'Compact Glass Jar',
+    packagingFa: 'شیشه ۲۳۰ گرمی',
+    image: './assets/somayeh/img_1604916399_1.webp',
+    accent: '#887050',
+    shapeType: 'jar',
+    notesEn: 'Convenient 230g portion of Somayeh’s classic pasteurized Kashk with zero artificial preservatives.',
+    notesFa: 'حجم اقتصادی ۲۳۰ گرمی کشک پاستوریزه بدون مواد نگهدارنده برای مصرف یک وعده کامل.',
+    pairingEn: 'Single-meal preparation of Ash or roasted eggplant.',
+    pairingFa: 'مناسب برای تهیه یک وعده آش رشته یا کشک بادمجان خانگی.',
+  },
+  {
+    id: 'kashk-glass-650',
+    category: 'kashk',
+    nameEn: 'Family Kashk — Glass Jar 650g',
+    nameFa: 'کشک شیشه‌ای خانواده ۶۵۰ گرمی',
+    weight: '650 g',
+    packaging: 'Grand Glass Jar',
+    packagingFa: 'شیشه بزرگ خانواده',
+    image: './assets/somayeh/img_1603700131_1.webp',
+    accent: '#887050',
+    shapeType: 'jar',
+    notesEn: 'Generous family-size glass packaging preserving long-term probiotic freshness.',
+    notesFa: 'بسته‌بندی شیشه‌ای بزرگ با حفظ کامل عطر و کیفیت کشک سنتی برای مهمانی‌ها.',
+    pairingEn: 'Hospitality banquets and restaurant kitchens.',
+    pairingFa: 'مناسب برای مهمانی‌ها، دورهمی‌ها و آشپزخانه‌های حرفه‌ای.',
+  },
+  {
+    id: 'kashk-flavored-230',
+    category: 'kashk',
+    nameEn: 'Flavored Kashk (Mint & Garlic) 230g',
+    nameFa: 'کشک طعم‌دار (نعنا و سیر) ۲۳۰ گرمی',
+    weight: '230 g',
+    packaging: 'Hermetic Glass Jar',
+    packagingFa: 'شیشه درب وکیوم',
+    image: './assets/somayeh/img_1604916809_1.webp',
+    accent: '#E02020',
+    shapeType: 'jar',
+    notesEn: 'Ready-to-serve pasteurized Kashk infused with aromatic dried mint and golden sautéed garlic.',
+    notesFa: 'کشک آماده سرو غنی‌شده با عطر نعناداغ و سیر سرخ‌شده اصیل بدون نیاز به آماده‌سازی اضافه.',
+    pairingEn: 'Direct drizzle over soups, baked potatoes, and roasted vegetables.',
+    pairingFa: 'آماده مصرف روی آش، کشک بادمجان و پیش‌غذاهای گرم.',
+  },
+  {
+    id: 'kashk-asan-450',
+    category: 'kashk',
+    nameEn: 'Kashk in Asan Easy-Pack 450g',
+    nameFa: 'کشک آسان‌پک ۴۵۰ گرمی',
+    weight: '450 g',
+    packaging: 'Flexible Easy-Squeeze Pouch',
+    packagingFa: 'پاکت آسان‌پک انعطاف‌پذیر',
+    image: './assets/somayeh/img_1603710708_1.webp',
+    accent: '#887050',
+    shapeType: 'pouch',
+    notesEn: 'Ergonomic squeeze pouch engineered for effortless plating and precision garnish.',
+    notesFa: 'بسته‌بندی هوشمند آسان‌پک با قابلیت تزیین دقیق و نگهداری راحت در یخچال.',
+    pairingEn: 'Quick kitchen prep and precision Ash garnishes.',
+    pairingFa: 'تزئین سریع و زیبا روی آش رشته و خوراک‌های سنتی.',
+  },
+  {
+    id: 'kashk-cup-460',
+    category: 'kashk',
+    nameEn: 'Kashk Cup — Table Tub 460g',
+    nameFa: 'کشک لیوانی ۴۶۰ گرمی',
+    weight: '460 g',
+    packaging: 'Re-sealable Food-Grade Tub',
+    packagingFa: 'لیوان درب‌دار استاندارد',
+    image: './assets/somayeh/img_1659162936_1.webp',
+    accent: '#887050',
+    shapeType: 'can',
+    notesEn: 'Lightweight, re-sealable tub designed for daily refrigerated storage and travel.',
+    notesFa: 'بسته‌بندی سبک، مقاوم و درب‌دار برای مصرف روزمره خانواده.',
+    pairingEn: 'Everyday household culinary staple.',
+    pairingFa: 'مصرف روزانه در کنار انواع خوراک‌های ایرانی.',
+  },
+
+  // 2. Kashkam — Iran's First Crispy Dried Whey Snack (6 real packages!)
+  {
+    id: 'kashkam-classic-25',
+    category: 'kashkam',
+    nameEn: 'Kashkam Classic — Snack Pack 25g',
+    nameFa: 'کشکام کلاسیک ۲۵ گرمی',
+    weight: '25 g',
+    packaging: 'Single-Serve Crispy Snack Pouch',
+    packagingFa: 'بسته تک‌نفره تنقلاتی ۲۵ گرمی',
+    image: './assets/somayeh/kashkam_classic.webp',
+    accent: '#887050',
+    shapeType: 'pouch',
+    notesEn: 'Iran’s first crispy wafer-thin dried kashk snack — 15x more protein and 4x more calcium than milk with balanced salt.',
+    notesFa: 'اولین کشک تنقلاتی ایران با طعم اصیل کشک، ورقه‌ای و ترد؛ حاوی ۱۵ برابر پروتئین و ۴ برابر کلسیم بیشتر از شیر.',
+    pairingEn: 'Healthy everyday desk snack, school lunchbox, and tea-time hospitality.',
+    pairingFa: 'میان‌وعده سالم و مقوی برای مدرسه، محل کار، ورزش و پذیرایی روی میز.',
+  },
+  {
+    id: 'kashkam-qareh-25',
+    category: 'kashkam',
+    nameEn: 'Kashkam Qareh-Qorot — Snack Pack 25g',
+    nameFa: 'کشکام قره‌قروت ۲۵ گرمی',
+    weight: '25 g',
+    packaging: 'Single-Serve Crispy Snack Pouch',
+    packagingFa: 'بسته تک‌نفره تنقلاتی ۲۵ گرمی',
+    image: './assets/somayeh/kashkam_qareh.webp',
+    accent: '#E02020',
+    shapeType: 'pouch',
+    notesEn: 'Bold tart Qareh-Qorot (black whey) tang layered onto crisp dried kashk slices.',
+    notesFa: 'کشک خشک ورقه‌ای با طعم ترش و دلچسب قره‌قروت اصیل، جایگزین سالم تنقلات ترش.',
+    pairingEn: 'Tart savory snacking and chilled herbal refreshments.',
+    pairingFa: 'انتخابی فوق‌العاده برای علاقه‌مندان به طعم‌های ترش و طبیعی.',
+  },
+  {
+    id: 'kashkam-mousir-25',
+    category: 'kashkam',
+    nameEn: 'Kashkam Persian Shallot — Snack Pack 25g',
+    nameFa: 'کشکام موسیر ۲۵ گرمی',
+    weight: '25 g',
+    packaging: 'Single-Serve Crispy Snack Pouch',
+    packagingFa: 'بسته تک‌نفره تنقلاتی ۲۵ گرمی',
+    image: './assets/somayeh/kashkam_mousir.webp',
+    accent: '#887050',
+    shapeType: 'pouch',
+    notesEn: 'Fragrant Iranian mountain shallot (Mousir) seasoning blended into crunchy nutrient-rich kashk chips.',
+    notesFa: 'ترکیب عطر دلنشین موسیر ایرانی با ورقه‌های ترد کشک؛ میان‌وعده‌ای معطر و پرپروتئین.',
+    pairingEn: 'Afternoon tea, roasted nuts, and healthy movie snacking.',
+    pairingFa: 'همراه عالی در دورهمی‌ها، سفر و میان‌وعده‌های عصرانه.',
+  },
+  {
+    id: 'kashkam-cheddar-25',
+    category: 'kashkam',
+    nameEn: 'Kashkam Cheddar Cheese — Snack Pack 25g',
+    nameFa: 'کشکام پنیر چدار ۲۵ گرمی',
+    weight: '25 g',
+    packaging: 'Single-Serve Crispy Snack Pouch',
+    packagingFa: 'بسته تک‌نفره تنقلاتی ۲۵ گرمی',
+    image: './assets/somayeh/kashkam_cheddar.webp',
+    accent: '#887050',
+    shapeType: 'pouch',
+    notesEn: 'Savory cheddar cheese fusion on high-protein crispy kashk slices tailored for modern tastes.',
+    notesFa: 'طعم محبوب پنیر چدار روی برش‌های ترد کشک؛ بسیار جذاب برای کودکان، نوجوانان و ورزشکاران.',
+    pairingEn: 'Guilt-free replacement for fried potato chips and cheese puffs.',
+    pairingFa: 'جایگزین سالم، ترد و مقوی چیپس و پفک برای تمام سنین.',
+  },
+  {
+    id: 'kashkam-chili-25',
+    category: 'kashkam',
+    nameEn: 'Kashkam Chili Spicy — Snack Pack 25g',
+    nameFa: 'کشکام چیلی ۲۵ گرمی',
+    weight: '25 g',
+    packaging: 'Single-Serve Crispy Snack Pouch',
+    packagingFa: 'بسته تک‌نفره تنقلاتی ۲۵ گرمی',
+    image: './assets/somayeh/kashkam_chili.webp',
+    accent: '#E02020',
+    shapeType: 'pouch',
+    notesEn: 'Vibrant red chili spice balanced by creamy dairy richness and crisp wafer crunch.',
+    notesFa: 'طعمی تند، پرانرژی و هیجان‌انگیز از فلفل چیلی در کنار خواص کلسیم و فسفر کشک.',
+    pairingEn: 'Bold savory snacking and post-workout protein crunch.',
+    pairingFa: 'مناسب طرفداران طعم‌های تند و میان‌وعده پرپروتئین.',
+  },
+  {
+    id: 'kashkam-cylinder-85-130',
+    category: 'kashkam',
+    nameEn: 'Kashkam Cylinder Jars (85g & 130g)',
+    nameFa: 'کشکام استوانه‌ای ۸۵ و ۱۳۰ گرمی',
+    weight: '85g & 130g',
+    packaging: 'Resealable Transparent Cylinder Jar',
+    packagingFa: 'ظرف استوانه‌ای درب‌دار ۸۵ و ۱۳۰ گرمی',
+    image: './assets/somayeh/kashkam_cylinder.webp',
+    accent: '#887050',
+    shapeType: 'pouch',
+    notesEn: 'Elegant resealable cylinder jars ideal for family hospitality tables, gifting, and travel.',
+    notesFa: 'بسته‌بندی استوانه‌ای شیک و درب‌دار در دو وزن ۸۵ و ۱۳۰ گرمی؛ ایده‌آل برای پذیرایی و سفر.',
+    pairingEn: 'Centerpiece healthy snack jar for home and office tables.',
+    pairingFa: 'مناسب برای قرار دادن روی میز پذیرایی منزل و محیط کار.',
+  },
+
+  // 3. Lime Juice & Sour Grape
+  {
+    id: 'lime-glass-500',
+    category: 'lime-juice',
+    nameEn: 'Natural Lime Juice — Glass 500g',
+    nameFa: 'آبلیمو طبیعی شیشه‌ای ۵۰۰ گرمی',
+    weight: '500 g',
+    packaging: 'Slender Glass Bottle',
+    packagingFa: 'بطری شیشه‌ای استاندارد',
+    image: './assets/somayeh/img_1757918565_1.webp',
+    accent: '#887050',
+    shapeType: 'square-bottle',
+    notesEn: 'Somayeh’s founding 1980 signature product: pure squeezed citrus brightness in protective glass.',
+    notesFa: 'نخستین محصول تاریخی سمیه از سال ۱۳۵۹؛ آبلیموی خالص و خوش‌عطر در بطری شیشه‌ای.',
+    pairingEn: 'Saffron chicken marinades, Shirazi salad, and sparkling citrus infusions.',
+    pairingFa: 'طعم‌دار کردن جوجه کباب زعفرانی، سالاد شیرازی و شربت‌های خنک.',
+  },
+  {
+    id: 'lime-glass-260',
+    category: 'lime-juice',
+    nameEn: 'Natural Lime Juice — Glass 260g',
+    nameFa: 'آبلیمو طبیعی شیشه‌ای ۲۶۰ گرمی',
+    weight: '260 g',
+    packaging: 'Tabletop Glass Bottle',
+    packagingFa: 'بطری شیشه‌ای رومیزی',
+    image: './assets/somayeh/img_1757918576_1.webp',
+    accent: '#887050',
+    shapeType: 'square-bottle',
+    notesEn: 'Crisp tabletop bottle preserving vibrant essential lime oils.',
+    notesFa: 'بطری شیشه‌ای رومیزی با حفظ کامل اسانس طبیعی لیمو.',
+    pairingEn: 'Direct table seasoning for grilled fish and kebabs.',
+    pairingFa: 'چاشنی رومیزی برای ماهی کبابی و غذاهای دریایی.',
+  },
+  {
+    id: 'lime-pet-910',
+    category: 'lime-juice',
+    nameEn: 'Natural Lime Juice — Bottle 910g',
+    nameFa: 'آبلیمو طبیعی بطری ۹۱۰ گرمی',
+    weight: '910 g',
+    packaging: 'Standard Family Bottle',
+    packagingFa: 'بطری خانواده ۹۱۰ گرمی',
+    image: './assets/somayeh/img_1757918550_1.webp',
+    accent: '#887050',
+    shapeType: 'round-bottle',
+    notesEn: 'Balanced 910g family kitchen bottle crafted for everyday Persian stews, grilled marinades, and fresh salads.',
+    notesFa: 'بطری استاندارد ۹۱۰ گرمی برای مصرف روزانه خانواده در پخت خورش، سالاد شیرازی و مزه‌دار کردن غذاها.',
+    pairingEn: 'Daily kitchen prep, herb stews, and crisp lime coolers.',
+    pairingFa: 'چاشنی همیشگی کنار خوراک‌ها، خورش‌های ایرانی و نوشیدنی‌های خانگی.',
+  },
+  {
+    id: 'lime-pet-1500',
+    category: 'lime-juice',
+    nameEn: 'Lime Juice — Family Bottle 1500g',
+    nameFa: 'آبلیمو بطری خانواده ۱۵۰۰ گرمی',
+    weight: '1500 g',
+    packaging: 'Food-Grade PET',
+    packagingFa: 'بطری پت ۱.۵ لیتری',
+    image: './assets/somayeh/img_1757918556_1.webp',
+    accent: '#887050',
+    shapeType: 'round-bottle',
+    notesEn: 'High-volume kitchen pack built for catering, events, and large families.',
+    notesFa: 'حجم اقتصادی مناسب برای رستوران‌ها و مصرف خانواده.',
+    pairingEn: 'Bulk marinades, stews, and summer lemonades.',
+    pairingFa: 'تهیه انواع خورش‌ها، مزه‌دار کردن و شربت‌های تابستانی.',
+  },
+  {
+    id: 'lime-gallon-4000',
+    category: 'lime-juice',
+    nameEn: 'Natural Lime Juice — Catering Gallon 4000cc',
+    nameFa: 'آبلیمو طبیعی گالنی ۴۰۰۰ سی‌سی',
+    weight: '4000 cc',
+    packaging: 'Chef & HoReCa Gallon',
+    packagingFa: 'گالن اقتصادی سرآشپز',
+    image: './assets/somayeh/img_1757918544_1.webp',
+    accent: '#887050',
+    shapeType: 'round-bottle',
+    notesEn: 'Commercial 4000cc catering gallon tailored for restaurants, banquet halls, and high-volume Persian kitchens.',
+    notesFa: 'گالن ۴۰۰۰ سی‌سی با عطر و طعم یکدست و استاندارد، ویژه رستوران‌ها، تالارها و کترینگ‌های حرفه‌ای.',
+    pairingEn: 'Commercial saffron kebab marinades and banquet hospitality.',
+    pairingFa: 'مناسب آشپزخانه‌های صنعتی، رستوران‌ها و پذیرایی‌های پرجمعیت.',
+  },
+  {
+    id: 'lime-sachet-10',
+    category: 'lime-juice',
+    nameEn: 'Single-Serve Lime Sachet 10g',
+    nameFa: 'ساشه تک‌نفره آبلیمو ۱۰ گرمی',
+    weight: '10 g',
+    packaging: 'Hygienic Single Sachet',
+    packagingFa: 'ساشه تک‌نفره بهداشتی',
+    image: './assets/somayeh/img_1757918571_1.webp',
+    accent: '#887050',
+    shapeType: 'pouch',
+    notesEn: 'Precision portion-controlled sachet for airlines, catering boxes, and travel.',
+    notesFa: 'بسته‌بندی تک‌نفره ایده‌آل برای کترینگ، رستوران‌ها و سفر.',
+    pairingEn: 'Takeaway salads and grilled skewers on the go.',
+    pairingFa: 'همراه غذاهای بیرون‌بر و سالادهای بسته‌بندی‌شده.',
+  },
+  {
+    id: 'sour-grape-500',
+    category: 'sour-grape',
+    nameEn: 'Natural Sour Grape Juice (Abghooreh) 500g',
+    nameFa: 'آبغوره طبیعی شیشه‌ای ۵۰۰ گرمی',
+    weight: '500 g',
+    packaging: 'Glass Bottle',
+    packagingFa: 'بطری شیشه‌ای',
+    image: './assets/somayeh/img_1603707300_1.webp',
+    accent: '#887050',
+    shapeType: 'square-bottle',
+    notesEn: 'Crisp green verjuice pressed from select Iranian unripe grapes.',
+    notesFa: 'آبغوره خالص تهیه‌شده از غوره‌های دست‌چین با طعم ترش طبیعی و دلچسب.',
+    pairingEn: 'Gheimeh, Bademjan stew, and crisp garden salads.',
+    pairingFa: 'خورش قیمه، خورش بادمجان و سالاد شیرازی.',
+  },
+  {
+    id: 'sour-grape-250',
+    category: 'sour-grape',
+    nameEn: 'Sour Grape Juice — Compact 250g',
+    nameFa: 'آبغوره طبیعی شیشه‌ای ۲۵۰ گرمی',
+    weight: '250 g',
+    packaging: 'Tabletop Glass Bottle',
+    packagingFa: 'بطری شیشه‌ای رومیزی',
+    image: './assets/somayeh/img_1609830647_1.webp',
+    accent: '#887050',
+    shapeType: 'square-bottle',
+    notesEn: 'Compact glass bottle keeping crisp verjuice acidity bright from first drop to last.',
+    notesFa: 'حجم جمع‌وجور شیشه‌ای برای حفظ عطر و طعم تازه آبغوره.',
+    pairingEn: 'Drizzled on Abgoosht and summer herb platters.',
+    pairingFa: 'چاشنی اصیل دیزی و سبزی خوردن.',
+  },
+
+  // 4. Pomegranate
+  {
+    id: 'pomegranate-paste-350',
+    category: 'pomegranate',
+    nameEn: 'Pure Pomegranate Paste — 350g',
+    nameFa: 'رب انار خالص شیشه‌ای ۳۵۰ گرمی',
+    weight: '350 g',
+    packaging: 'Gourmet Glass Bottle',
+    packagingFa: 'بطری شیشه‌ای ۳۵۰ گرمی',
+    image: './assets/somayeh/img_1687677938_1.webp',
+    accent: '#E02020',
+    shapeType: 'square-bottle',
+    notesEn: 'Velvety concentrated Persian pomegranate reduction balancing sweet and tangy ruby depth.',
+    notesFa: 'رب انار غلیظ و ملس تهیه‌شده از انارهای مرغوب با رنگ یاقوتی درخشان.',
+    pairingEn: 'Fesenjan walnut stew, Zeytoon Parvardeh, and glazed duck.',
+    pairingFa: 'خورش فسنجان، زیتون پرورده، مرغ ترش و جوجه ترش.',
+  },
+  {
+    id: 'pomegranate-paste-285',
+    category: 'pomegranate',
+    nameEn: 'Pure Pomegranate Paste — 285g',
+    nameFa: 'رب انار خالص شیشه‌ای ۲۸۵ گرمی',
+    weight: '285 g',
+    packaging: 'Classic Glass Jar',
+    packagingFa: 'بطری شیشه‌ای ۲۸۵ گرمی',
+    image: './assets/somayeh/img_1603701473_1.webp',
+    accent: '#E02020',
+    shapeType: 'jar',
+    notesEn: 'Rich pomegranate concentrate packed in classic wide-mouth glass.',
+    notesFa: 'رب انار خالص در بسته‌بندی شیشه‌ای دهان‌گشاد برای استفاده آسان در آشپزی.',
+    pairingEn: 'Ash-e Anar, pomegranate chicken, and marinades.',
+    pairingFa: 'آش انار، اکبرجوجه و مزه‌دار کردن گوشت.',
+  },
+  {
+    id: 'pomegranate-sauce',
+    category: 'pomegranate',
+    nameEn: 'Pourable Pomegranate Sauce 300g',
+    nameFa: 'سس انار سمیه',
+    weight: '300 g',
+    packaging: 'Table Bottle',
+    packagingFa: 'بطری رومیزی آسان‌ریز',
+    image: './assets/somayeh/img_1687679368_1.webp',
+    accent: '#E02020',
+    shapeType: 'round-bottle',
+    notesEn: 'Smooth pouring glaze calibrated for modern salads, flatbreads, and roasted meats.',
+    notesFa: 'سس روان انار مناسب برای سالادهای مدرن، فینگر فود و تزیین غذاها.',
+    pairingEn: 'Fattoush, roasted cauliflower, and grilled lamb chops.',
+    pairingFa: 'سالاد فتوش، استیک و پیش‌غذاهای مدیترانه‌ای.',
+  },
+
+  // 5. Herbal Extracts, Sekanjabin & Vinegar
+  {
+    id: 'rosewater-glass-490',
+    category: 'herbal-extracts',
+    nameEn: 'Pure Persian Rosewater — Glass 490g',
+    nameFa: 'گلاب ناب سنتی شیشه‌ای ۴۹۰ گرمی',
+    weight: '490 g',
+    packaging: 'Crystal Glass Bottle',
+    packagingFa: 'بطری شیشه‌ای شفاف',
+    image: './assets/somayeh/img_1603709370_1.webp',
+    accent: '#E02020',
+    shapeType: 'square-bottle',
+    notesEn: 'Steam-distilled Damask rose petals yielding delicate floral intensity for pastry and tea.',
+    notesFa: 'تقطیر سنتی گل محمدی با عطر لطیف و ماندگار برای شیرینی‌پزی، شربت و چای.',
+    pairingEn: 'Saffron Sholeh Zard, Bastani Sonnati, and aromatic Persian tea.',
+    pairingFa: 'شله‌زرد زعفرانی، بستنی سنتی، حلوا و چای معطر.',
+  },
+  {
+    id: 'mint-glass-490',
+    category: 'herbal-extracts',
+    nameEn: 'Mint Distillate — Glass 490g',
+    nameFa: 'عرق نعنا خالص شیشه‌ای ۴۹۰ گرمی',
+    weight: '490 g',
+    packaging: 'Crystal Glass Bottle',
+    packagingFa: 'بطری شیشه‌ای استاندارد',
+    image: './assets/somayeh/img_1603708374_1.webp',
+    accent: '#887050',
+    shapeType: 'square-bottle',
+    notesEn: 'Cooling natural peppermint hydrosol famous for digestive comfort and refreshing beverages.',
+    notesFa: 'عرق نعنای خالص با طراوت خنک‌کننده و خواص گوارشی شناخته‌شده.',
+    pairingEn: 'Served chilled post-meal or blended with Sekanjabin syrup.',
+    pairingFa: 'همراه با شربت سکنجبین یا مصرف خنک پس از غذا.',
+  },
+  {
+    id: 'chicory-900',
+    category: 'herbal-extracts',
+    nameEn: 'Chicory Distillate (Kasni) 900g',
+    nameFa: 'عرق کاسنی خالص ۹۰۰ گرمی',
+    weight: '900 g',
+    packaging: '900g PET Bottle',
+    packagingFa: 'بطری پت ۹۰۰ گرمی',
+    image: './assets/somayeh/img_1603698821_1.webp',
+    accent: '#887050',
+    shapeType: 'round-bottle',
+    notesEn: 'Traditional cooling herbal distillate valued in Persian botanical wellness.',
+    notesFa: 'عرق گیاهی خنک‌کننده برگرفته از برگ و ریشه تازه کاسنی.',
+    pairingEn: 'Blended chilled with honey or Shahtareh extract.',
+    pairingFa: 'ترکیب خنک با عسل طبیعی و عرق شاتره.',
+  },
+  {
+    id: 'willow-900',
+    category: 'herbal-extracts',
+    nameEn: 'Pussy Willow Distillate (Bidmeshk) 900g',
+    nameFa: 'عرق بیدمشک ۹۰۰ گرمی',
+    weight: '900 g',
+    packaging: '900g PET Bottle',
+    packagingFa: 'بطری پت ۹۰۰ گرمی',
+    image: './assets/somayeh/img_1603707900_1.webp',
+    accent: '#887050',
+    shapeType: 'round-bottle',
+    notesEn: 'Fragrant springtime willow blossom essence bringing calm botanical sweetness.',
+    notesFa: 'عطر دل‌انگیز شکوفه‌های بهاری بیدمشک با طبع ملایم و آرامش‌بخش.',
+    pairingEn: 'Chilled summer sharbats and traditional faloodeh.',
+    pairingFa: 'تهیه شربت‌های مجلسی و فالوده سنتی.',
+  },
+  {
+    id: 'sekanjabin-syrup',
+    category: 'syrup',
+    nameEn: 'Traditional Sekanjabin Syrup 750g',
+    nameFa: 'شربت سکنجبین اصیل',
+    weight: '750 g',
+    packaging: 'Glass Bottle',
+    packagingFa: 'بطری شیشه‌ای مخصوص',
+    image: './assets/somayeh/img_1603701590_1.webp',
+    accent: '#887050',
+    shapeType: 'square-bottle',
+    notesEn: 'Classic sweet-and-tangy Persian honey/sugar, vinegar, and fresh mint reduction.',
+    notesFa: 'ترکیب سنتی سرکه، شکر و نعنای تازه با تعادل بی‌نظیر شیرینی و ترشی.',
+    pairingEn: 'Poured over chilled crisp romaine lettuce leaves or sparkling ice water.',
+    pairingFa: 'سرو سنتی همراه با کاهوی ترد و خنک یا شربت یخ‌زده تابستانی.',
+  },
+  {
+    id: 'apple-vinegar-280',
+    category: 'vinegar',
+    nameEn: 'Natural Apple Cider Vinegar 280g',
+    nameFa: 'سرکه سیب طبیعی ۲۸۰ گرمی',
+    weight: '280 g',
+    packaging: 'Glass Bottle',
+    packagingFa: 'بطری شیشه‌ای',
+    image: './assets/somayeh/img_1603709977_1.webp',
+    accent: '#887050',
+    shapeType: 'square-bottle',
+    notesEn: 'Naturally fermented apple vinegar with smooth orchard aroma and gentle acidity.',
+    notesFa: 'سرکه سیب تخمیر طبیعی با عطر ملایم میوه و اسیدیته متعادل.',
+    pairingEn: 'Vinaigrettes, wellness tonics, and light pickled salads.',
+    pairingFa: 'سس سالاد، ترشی‌های ملایم و نوشیدنی‌های سلامت.',
+  },
+  {
+    id: 'red-vinegar-470',
+    category: 'vinegar',
+    nameEn: 'Aged Red Grape Vinegar 470g',
+    nameFa: 'سرکه قرمز ۴۷۰ گرمی',
+    weight: '470 g',
+    packaging: 'Glass Bottle',
+    packagingFa: 'بطری شیشه‌ای',
+    image: './assets/somayeh/img_1698062552_1.webp',
+    accent: '#E02020',
+    shapeType: 'square-bottle',
+    notesEn: 'Full-bodied ruby grape vinegar crafted for authentic Persian torshi and dressings.',
+    notesFa: 'سرکه انگور قرمز با طعم غنی، مناسب برای انواع ترشیجات سنتی ایرانی.',
+    pairingEn: 'Mixed pickled vegetables (Torshi Makhloot) and garlic pickles.',
+    pairingFa: 'ترشی مخلوط، سیر ترشی و سالاد فصل.',
+  },
+  {
+    id: 'white-vinegar-470',
+    category: 'vinegar',
+    nameEn: 'Crystal White Vinegar 470g',
+    nameFa: 'سرکه سفید خالص ۴۷۰ گرمی',
+    weight: '470 g',
+    packaging: 'Glass Bottle',
+    packagingFa: 'بطری شیشه‌ای',
+    image: './assets/somayeh/img_1698062876_1.webp',
+    accent: '#887050',
+    shapeType: 'square-bottle',
+    notesEn: 'Clean, crystal-clear vinegar delivering sharp acidity without altering pickle color.',
+    notesFa: 'سرکه سفید شفاف با خلوص بالا بدون تغییر رنگ در ترشی و شور.',
+    pairingEn: 'Pickled cucumbers (Khiar Shoor) and herb brines.',
+    pairingFa: 'خیارشور، پیاز ترشی و فلفل پرورده.',
+  },
+
+  // 6. Canned Food, Reshte & Animal Oil
+  {
+    id: 'canned-beans-mushroom',
+    category: 'canned-food',
+    nameEn: 'Canned Baked Beans & Mushrooms',
+    nameFa: 'کنسرو خوراک لوبیا با قارچ',
+    weight: '380 g',
+    packaging: 'Easy-Open Tin Can',
+    packagingFa: 'قوطی آسان‌بازشو',
+    image: './assets/somayeh/img_1603697397_1.webp',
+    accent: '#E02020',
+    shapeType: 'can',
+    notesEn: 'Slow-cooked pinto beans simmered with sliced button mushrooms in rich tomato sauce.',
+    notesFa: 'لوبیا چیتی پخته‌شده به همراه قارچ ورقه‌ای تازه در سس گوجه غلیظ.',
+    pairingEn: 'Hearty breakfast staple with warm barbari bread.',
+    pairingFa: 'صبحانه‌ای کامل و مقوی با نان بربری تازه.',
+  },
+  {
+    id: 'canned-eggplant',
+    category: 'canned-food',
+    nameEn: 'Canned Persian Eggplant Dish',
+    nameFa: 'کنسرو خوراک بادمجان سنتی',
+    weight: '380 g',
+    packaging: 'Easy-Open Tin Can',
+    packagingFa: 'قوطی آسان‌بازشو',
+    image: './assets/somayeh/img_1603697085_1.webp',
+    accent: '#E02020',
+    shapeType: 'can',
+    notesEn: 'Roasted eggplant sautéed with tomatoes and herbs — ready to heat and serve.',
+    notesFa: 'بادمجان سرخ‌شده در سس گوجه و سبزیجات معطر آماده مصرف.',
+    pairingEn: 'Pair directly with Somayeh Kashk and steamed saffron rice.',
+    pairingFa: 'ترکیب عالی با کشک سمیه و کته زعفرانی.',
+  },
+  {
+    id: 'canned-pasta-sauce',
+    category: 'canned-food',
+    nameEn: 'Canned Signature Pasta Sauce',
+    nameFa: 'کنسرو سس ماکارونی سمیه',
+    weight: '380 g',
+    packaging: 'Easy-Open Tin Can',
+    packagingFa: 'قوطی آسان‌بازشو',
+    image: './assets/somayeh/img_1603696898_1.webp',
+    accent: '#E02020',
+    shapeType: 'can',
+    notesEn: 'Spiced Persian-style pasta & meatless ragout sauce ready in minutes.',
+    notesFa: 'سس آماده ماکارونی با ادویه‌های اصیل ایرانی و طعم خانگی.',
+    pairingEn: 'Toss with boiled macaroni or lasagna layers.',
+    pairingFa: 'آماده‌سازی سریع ماکارونی و لازانیا.',
+  },
+  {
+    id: 'canned-sweet-corn',
+    category: 'canned-food',
+    nameEn: 'Canned Golden Sweet Corn',
+    nameFa: 'کنسرو ذرت شیرین طلایی',
+    weight: '380 g',
+    packaging: 'Easy-Open Tin Can',
+    packagingFa: 'قوطی آسان‌بازشو',
+    image: './assets/somayeh/img_1603701103_1.webp',
+    accent: '#887050',
+    shapeType: 'can',
+    notesEn: 'Crisp whole-kernel sweet corn packed at peak harvest ripeness.',
+    notesFa: 'دانه‌های ترد و طلایی ذرت شیرین بسته‌بندی‌شده در اوج تازگی.',
+    pairingEn: 'Mexican corn bowls, Olivieh salad, and gourmet pizzas.',
+    pairingFa: 'ذرت مکزیکی، سالاد ماکارونی و پیتزاهای خانگی.',
+  },
+  {
+    id: 'reshte-aush',
+    category: 'reshte',
+    nameEn: 'Traditional Reshte Aush (Soup Noodles)',
+    nameFa: 'رشته آش سنتی سمیه',
+    weight: '500 g',
+    packaging: 'Protective Carton Box',
+    packagingFa: 'جعبه مقوایی محافظ',
+    image: './assets/somayeh/img_1607923629_1.webp',
+    accent: '#887050',
+    shapeType: 'box',
+    notesEn: 'Artisanal wheat noodles dried for firm bite that never turns mushy in thick herb soup.',
+    notesFa: 'رشته آش با آرد گندم مرغوب و پخت ایده‌آل بدون وا رفتن در آش.',
+    pairingEn: 'Slow-simmered Ash Reshteh finished with Somayeh Kashk.',
+    pairingFa: 'پخت آش رشته مجلسی به همراه کشک پاستوریزه سمیه.',
+  },
+  {
+    id: 'animal-oil',
+    category: 'animal-oil',
+    nameEn: 'Traditional Animal Oil (Roghan Hayvani)',
+    nameFa: 'روغن حیوانی سنتی سمیه',
+    weight: '450 g',
+    packaging: 'Hermetic Metal Tin',
+    packagingFa: 'قوطی فلزی استاندارد',
+    image: './assets/somayeh/cat_1739275220.webp',
+    accent: '#887050',
+    shapeType: 'can',
+    notesEn: 'Pure clarified pasture ghee delivering unmistakable aroma to celebratory Persian rice.',
+    notesFa: 'روغن حیوانی خالص و خوش‌عطر برای پخت برنج زعفرانی و غذاهای اصیل.',
+    pairingEn: 'Saffron Tahdig, Baghala Polo, and traditional Baklava.',
+    pairingFa: 'ته‌دیگ زعفرانی، باقالی‌پلو و شیرینی‌های سنتی.',
+  },
+];
+
+export const SHOWCASE_CHAPTERS: ShowcaseChapter[] = [
+  {
+    id: 'section-kashk',
+    chapterNumFa: '۰۱',
+    chapterNumEn: '01',
+    eyebrowFa: 'محصول پرچم‌دار • از سال ۱۳۵۹',
+    eyebrowEn: 'Flagship Heritage • Since 1980',
+    titleFa: 'کشک پاستوریزه سمیه',
+    titleEn: 'Somayeh Pasteurized Liquid Kashk',
+    storyFa:
+      'شرکت سمیه به‌عنوان یکی از قدیمی‌ترین و پیشروترین تولیدکنندگان کشک در ایران، کشک مایع پاستوریزه را با بافت مخملی، غلظت اصیل و بدون نیاز به مواد نگهدارنده در بسته‌بندی‌های متنوع شیشه‌ای، آسان‌پک و لیوانی به سفره خانواده‌های ایرانی تقدیم می‌کند.',
+    storyEn:
+      'As Iran’s pioneering industrial producer of pasteurized liquid Kashk since 1980, Somayeh delivers velvety richness and pure dairy authenticity across vacuum glass jars, easy-squeeze packs, and table cups.',
+    highlightsFa: ['پاستوریزه و بدون مواد نگهدارنده', 'غلظت و بافت اصیل سنتی', 'تنوع شیشه‌ای، آسان‌پک و لیوانی', 'تولید تحت استاندارد HACCP'],
+    highlightsEn: ['Pasteurized & Preservative-Free', 'Authentic Velvety Texture', 'Glass, Easy-Pack & Cup Formats', 'DAS HACCP Certified'],
+    ritualTitleFa: 'پیشنهاد سرآشپز',
+    ritualTitleEn: 'Chef Ritual & Pairing',
+    ritualFa: 'برای کشک بادمجان و آش رشته مجلسی؛ پس از ۲۰ دقیقه جوشاندن ملایم با نعناداغ و سیر سرخ‌شده سرو کنید.',
+    ritualEn: 'Simmer gently and finish over slow-cooked Ash Reshteh or smoky Kashk-e Bademjan with crispy fried mint.',
+    variantIds: [
+      'kashk-glass-470',
+      'kashk-glass-230',
+      'kashk-glass-650',
+      'kashk-flavored-230',
+      'kashk-asan-450',
+      'kashk-cup-460',
+    ],
+    reverseLayout: false,
+  },
+  {
+    id: 'section-kashkam',
+    chapterNumFa: '۰۲',
+    chapterNumEn: '02',
+    eyebrowFa: 'نوآوری سمیه • اولین کشک تنقلاتی ایران',
+    eyebrowEn: 'Modern Snack Innovation • Iran’s First',
+    titleFa: 'کشکام — کشک خشک ورقه‌ای و ترد',
+    titleEn: 'Kashkam — Crispy Protein Whey Chips',
+    storyFa:
+      'کشکام نخستین کشک تنقلاتی ایران است که از کشک تازه به صورت ورقه‌ای و ترد با شوری متعادل تهیه می‌شود. هر بسته ۲۵ گرمی کشکام با ۱۵ برابر پروتئین و ۴ برابر کلسیم بیشتر از شیر، جایگزینی سالم، شیک و بدون نیاز به یخچال برای تنقلات روزمره کودکان و بزرگسالان است.',
+    storyEn:
+      'Completely distinct from liquid Kashk, Kashkam is Iran’s first crunchy wafer-thin dried whey snack — packing 15x more protein and 4x more calcium than milk in 25g single-serve pouches and 85g/130g cylinder jars.',
+    highlightsFa: ['۱۵ برابر پروتئین بیشتر از شیر', '۴ برابر کلسیم بیشتر از شیر', 'ترد، ورقه‌ای و بدون نیاز به یخچال', 'بسته ۲۵ گرمی و استوانه‌ای ۸۵/۱۳۰ گرم'],
+    highlightsEn: ['15× More Protein Than Milk', '4× More Calcium Than Milk', 'Crispy Wafer-Thin Texture', '25g Pouches & 85g/130g Cylinders'],
+    ritualTitleFa: 'پیشنهاد مصرف روزانه',
+    ritualTitleEn: 'Snacking Ritual',
+    ritualFa: 'گزینه‌ای عالی برای زنگ تفریح مدرسه، میان‌وعده ورزشی، میز پذیرایی مهمان و جایگزین سالم چیپس و پفک.',
+    ritualEn: 'Ideal for school lunchboxes, post-workout recovery, desk snacking, and healthy entertaining.',
+    variantIds: [
+      'kashkam-classic-25',
+      'kashkam-qareh-25',
+      'kashkam-mousir-25',
+      'kashkam-cheddar-25',
+      'kashkam-chili-25',
+      'kashkam-cylinder-85-130',
+    ],
+    reverseLayout: true,
+  },
+  {
+    id: 'section-lime',
+    chapterNumFa: '۰۳',
+    chapterNumEn: '03',
+    eyebrowFa: 'سرآغاز فعالیت سمیه • تأسیس ۱۳۵۹',
+    eyebrowEn: 'Founding 1980 Heritage Line',
+    titleFa: 'آبلیمو و آبغوره طبیعی سمیه',
+    titleEn: 'Natural Lime Juice & Verjuice',
+    storyFa:
+      'شرکت فرآورده‌های غذایی سمیه فعالیت خود را در سال ۱۳۵۹ با تولید آبلیموی طبیعی آغاز کرد. آبلیمو و آبغوره سمیه در بطری‌های شیشه‌ای محافظ عطر، بطری خانواده و ساشه‌های تک‌نفره با حفظ اسانس طبیعی میوه عرضه می‌شوند.',
+    storyEn:
+      'Somayeh began its story in 1980 with natural lime juice. Pressed from select fruit and bottled in protective glass, family PET, and single-serve sachets, our citrus and sour grape juices brighten every dish.',
+    highlightsFa: ['نخستین خط تولید سمیه (۱۳۵۹)', 'بطری شیشه‌ای محافظ عطر و طعم', 'تنوع از ساشه ۱۰ گرمی تا ۱.۵ لیتری', 'مناسب پخت‌وپز و سالاد'],
+    highlightsEn: ['Founding 1980 Line', 'Aroma-Shield Glass Bottles', '10g Sachet to 1.5L Family Sizes', 'Pure Culinary Acidity'],
+    ritualTitleFa: 'پیشنهاد سرآشپز',
+    ritualTitleEn: 'Chef Ritual & Pairing',
+    ritualFa: 'چاشنی بی‌بدیل جوجه‌کباب زعفرانی، خورش قیمه، سالاد شیرازی و شربت‌های خنک تابستانی.',
+    ritualEn: 'Essential for saffron kebab marinades, Persian Gheimeh stew, and crisp Shirazi salad.',
+    variantIds: [
+      'lime-glass-500',
+      'lime-glass-260',
+      'lime-pet-910',
+      'lime-pet-1500',
+      'lime-gallon-4000',
+      'lime-sachet-10',
+      'sour-grape-500',
+      'sour-grape-250',
+    ],
+    reverseLayout: false,
+  },
+  {
+    id: 'section-pomegranate',
+    chapterNumFa: '۰۴',
+    chapterNumEn: '04',
+    eyebrowFa: 'طعم ملس و یاقوتی اصیل ایرانی',
+    eyebrowEn: 'Ruby Culinary Reduction',
+    titleFa: 'رب انار و سس انار سمیه',
+    titleEn: 'Pure Pomegranate Paste & Sauce',
+    storyFa:
+      'رب انار خالص سمیه با غلظت متعادل، رنگ یاقوتی درخشان و تعادل دلنشین ترشی و شیرینی، در بطری‌های شیشه‌ای ۲۵۰ تا ۳۵۰ گرمی و سس روان انار برای مصارف سنتی و مدرن آشپزی تولید می‌شود.',
+    storyEn:
+      'Slow-reduced from select Iranian pomegranates, Somayeh’s Pomegranate Paste and Pourable Sauce deliver glossy ruby depth to classic stews and contemporary salads.',
+    highlightsFa: ['تهیه‌شده از انارهای مرغوب ایرانی', 'رنگ یاقوتی و غلظت یکدست', 'رب غلیظ شیشه‌ای و سس روان', 'صادراتی با ماندگاری طبیعی'],
+    highlightsEn: ['Select Iranian Pomegranates', 'Glossy Ruby Concentration', 'Classic Jar & Pourable Sauce', 'Export-Grade Quality'],
+    ritualTitleFa: 'پیشنهاد سرآشپز',
+    ritualTitleEn: 'Chef Ritual & Pairing',
+    ritualFa: 'کلید عطر و طعم اصیل خورش فسنجان، زیتون پرورده گیلانی، مرغ ترش و تزیین سالاد فتوش.',
+    ritualEn: 'The secret to authentic walnut Fesenjan stew, Zeytoon Parvardeh, and glazed roasted meats.',
+    variantIds: ['pomegranate-paste-350', 'pomegranate-paste-285', 'pomegranate-sauce'],
+    reverseLayout: true,
+  },
+  {
+    id: 'section-herbal',
+    chapterNumFa: '۰۵',
+    chapterNumEn: '05',
+    eyebrowFa: 'طراوت باغ‌های ایران و نوشیدنی‌های سنتی',
+    eyebrowEn: 'Botanical Distillates & Traditional Syrups',
+    titleFa: 'عرقیات گیاهی، سکنجبین و سرکه',
+    titleEn: 'Herbal Extracts, Sekanjabin & Vinegar',
+    storyFa:
+      'از گلاب ناب و عرق نعنای شیشه‌ای تا عرق کاسنی، بیدمشک، شربت سکنجبین سنتی و سرکه‌های تخمیر طبیعی سیب، قرمز و سفید؛ کلکسیونی کامل از عطر گیاهان و چاشنی‌های سفره ایرانی.',
+    storyEn:
+      'Steam-distilled Damask rosewater, cooling mint, chicory, and willow blossom distillates alongside traditional Sekanjabin syrup and naturally fermented vinegars.',
+    highlightsFa: ['گلاب و نعنای ۴۹۰ گرمی شیشه‌ای', 'عرقیات کاسنی و بیدمشک ۹۰۰ گرمی', 'شربت سکنجبین با عطر نعنای تازه', 'سرکه سیب، قرمز و سفید خالص'],
+    highlightsEn: ['490g Glass Rosewater & Mint', '900g Chicory & Bidmeshk', 'Authentic Mint Sekanjabin Syrup', 'Apple, Red & White Vinegars'],
+    ritualTitleFa: 'پیشنهاد سرآشپز',
+    ritualTitleEn: 'Chef Ritual & Pairing',
+    ritualFa: 'سرو شربت سکنجبین خنک همراه با کاهوی ترد، عطر گلاب در شله‌زرد زعفرانی و سرکه طبیعی برای انواع ترشیجات.',
+    ritualEn: 'Pour Sekanjabin over chilled crisp lettuce, perfume saffron Sholeh Zard with Rosewater, or craft crisp pickles.',
+    variantIds: [
+      'rosewater-glass-490',
+      'mint-glass-490',
+      'sekanjabin-syrup',
+      'chicory-900',
+      'willow-900',
+      'apple-vinegar-280',
+      'red-vinegar-470',
+      'white-vinegar-470',
+    ],
+    reverseLayout: false,
+  },
+  {
+    id: 'section-canned',
+    chapterNumFa: '۰۶',
+    chapterNumEn: '06',
+    eyebrowFa: 'آشپزی سریع و اصیل خانگی',
+    eyebrowEn: 'Ready Culinary Staples & Pantry',
+    titleFa: 'کنسرو خوراک‌ها، رشته آش و روغن حیوانی',
+    titleEn: 'Canned Dishes, Reshte Aush & Animal Oil',
+    storyFa:
+      'کنسروهای آماده سمیه با قوطی آسان‌بازشو (خوراک لوبیا با قارچ، خوراک بادمجان، سس ماکارونی و ذرت شیرین) در کنار رشته آش سنتی و روغن حیوانی خوش‌عطر، سرعت و اصالت را هم‌زمان به آشپزخانه می‌آورند.',
+    storyEn:
+      'Easy-open canned Persian stews, sweet corn, firm-cooking Reshte Aush soup noodles, and pure clarified pasture animal oil — crafted for busy tables that refuse to compromise on authentic taste.',
+    highlightsFa: ['قوطی‌های استاندارد آسان‌بازشو', 'پخت کامل با ادویه‌های خانگی', 'رشته آش بدون وا رفتن در پخت', 'روغن حیوانی خالص و خوش‌عطر'],
+    highlightsEn: ['Easy-Open Hygienic Cans', 'Home-Style Simmered Recipes', 'Firm Non-Mushy Soup Noodles', 'Pure Clarified Pasture Ghee'],
+    ritualTitleFa: 'پیشنهاد سرآشپز',
+    ritualTitleEn: 'Chef Ritual & Pairing',
+    ritualFa: 'ترکیب خوراک بادمجان کنسروی با کشک پاستوریزه سمیه یا پخت آش رشته اصیل با رشته آش سمیه در کمترین زمان.',
+    ritualEn: 'Pair Canned Eggplant directly with Somayeh Kashk or simmer Somayeh Reshte Aush for a classic feast.',
+    variantIds: [
+      'canned-beans-mushroom',
+      'canned-eggplant',
+      'canned-pasta-sauce',
+      'canned-sweet-corn',
+      'reshte-aush',
+      'animal-oil',
+    ],
+    reverseLayout: true,
+  },
+];

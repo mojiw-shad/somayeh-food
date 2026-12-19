@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --somayeh-red: #e02020;
+    --somayeh-red-deep: #b81818;
+    --somayeh-bronze: #887050;
+    --somayeh-bronze-deep: #5f4d35;
+    --somayeh-gold: #b49559;
+    --somayeh-porcelain: #faf7f2;
+    --somayeh-parchment: #f4efe7;
+    --somayeh-sand: #e9e1d3;
+    --somayeh-ink: #1e1914;
+    --somayeh-muted: #5c5042;
+    --font-fa: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    --font-ar: 'Cairo', 'Vazirmatn', system-ui, sans-serif;
+    --font-en: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  }
+
+  html {
+    background-color: #faf7f2;
+    color: #1e1914;
+    font-family: var(--font-fa);
+    scroll-behavior: auto;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[lang='en'],
+  html[lang='ru'],
+  html[lang='de'] {
+    font-family: var(--font-en);
+  }
+
+  html[lang='ar'] {
+    font-family: var(--font-ar);
+  }
+
+  html[lang='fa'] {
+    font-family: var(--font-fa);
+    font-feature-settings: 'ss01' on;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #faf7f2;
+    color: #1e1914;
+  }
+
+  section[id] {
+    scroll-margin-top: 6.25rem;
+  }
+}
+
+.font-apple-fa {
+  font-family: var(--font-fa);
+}
+
+.font-apple-en {
+  font-family: var(--font-en);
+}
+
+.editorial-heading {
+  line-height: 1.34;
+  letter-spacing: -0.015em;
+}
+
+html[dir='rtl'] .editorial-heading {
+  line-height: 1.42;
+  letter-spacing: 0;
+}
+
+.apple-glass-nav {
+  background: rgba(250, 247, 242, 0.88);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(180, 149, 89, 0.28);
+  box-shadow: 0 12px 36px -14px rgba(30, 25, 20, 0.12);
+}
+
+.apple-glass-nav-scrolled {
+  background: rgba(250, 247, 242, 0.96);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(180, 149, 89, 0.38);
+  box-shadow: 0 18px 44px -16px rgba(30, 25, 20, 0.18);
+}
+
+.somayeh-drawer-surface {
+  background: rgba(250, 247, 242, 0.985);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid rgba(180, 149, 89, 0.38);
+  box-shadow: 0 32px 72px -18px rgba(30, 25, 20, 0.34);
+}
+
+.apple-card {
+  background-color: #ffffff;
+  border-radius: 32px;
+  border: 1px solid rgba(180, 149, 89, 0.2);
+  box-shadow: 0 22px 54px -26px rgba(30, 25, 20, 0.12);
+}
+
+.apple-card-warm {
+  background-color: #f4efe7;
+  border-radius: 32px;
+  border: 1px solid rgba(180, 149, 89, 0.24);
+  box-shadow: 0 18px 46px -24px rgba(30, 25, 20, 0.08);
+}
+
+.apple-card-dark {
+  background: radial-gradient(circle at 50% 24%, #2d241c 0%, #191410 80%);
+  border-radius: 36px;
+  border: 1px solid rgba(180, 149, 89, 0.36);
+  box-shadow: 0 28px 64px -26px rgba(30, 25, 20, 0.44);
+}
+
+.apple-card-obsidian {
+  background: linear-gradient(160deg, rgba(44, 34, 27, 0.88) 0%, rgba(27, 21, 17, 0.94) 100%);
+  border-radius: 32px;
+  border: 1px solid rgba(180, 149, 89, 0.26);
+  box-shadow: 0 24px 56px -24px rgba(0, 0, 0, 0.45);
+}
+
+.somayeh-text-gradient {
+  background: linear-gradient(118deg, #b81818 0%, #e02020 55%, #9f582a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.surface-kashk {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(180, 149, 89, 0.13) 0%, transparent 48%),
+    radial-gradient(circle at 88% 82%, rgba(92, 128, 76, 0.07) 0%, transparent 46%),
+    linear-gradient(180deg, #f6f0e6 0%, #f1e9dc 52%, #faf7f2 100%);
+}
+
+.surface-citrus {
+  background:
+    radial-gradient(circle at 84% 18%, rgba(132, 172, 68, 0.14) 0%, transparent 46%),
+    radial-gradient(circle at 14% 78%, rgba(212, 178, 76, 0.11) 0%, transparent 46%),
+    linear-gradient(180deg, #f3f7ec 0%, #edf3e4 55%, #faf7f2 100%);
+}
+
+.surface-heritage-dark {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(224, 32, 32, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 82% 72%, rgba(180, 149, 89, 0.14) 0%, transparent 50%),
+    linear-gradient(180deg, #1b1511 0%, #231b15 52%, #17120e 100%);
+}
+
+.apple-focus-ring:focus-visible {
+  outline: 2px solid #e02020;
+  outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::selection {
+  background-color: #e02020;
+  color: #ffffff;
+}
