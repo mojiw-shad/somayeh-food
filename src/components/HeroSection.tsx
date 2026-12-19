@@ -12,6 +12,7 @@ const LazyInlineProduct3DStage = lazy(() =>
 
 interface HeroSectionProps {
   lang: Lang;
+  isDark?: boolean;
   onInspectProduct: (product: ProductItem) => void;
   onNavigate: (id: string) => void;
 }
@@ -59,6 +60,7 @@ const HERO_IDS = Object.keys(HERO_LABELS);
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   lang,
+  isDark = false,
   onInspectProduct,
   onNavigate,
 }) => {
@@ -98,7 +100,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   // Instant 0ms static packshot placeholder with identical geometry (zero layout shift)
   const instantHeroFallback = (
-    <div className="relative h-[300px] sm:h-[380px] w-full overflow-hidden rounded-[30px] border border-[#B49559]/22 bg-gradient-to-b from-[#FFFFFF] via-[#FDFBF7] to-[#F5EFE6]">
+    <div className="relative h-[300px] sm:h-[380px] w-full overflow-hidden rounded-[30px] border border-[#B49559]/22 bg-gradient-to-b from-[#FFFFFF] via-[#FDFBF7] to-[#F5EFE6] dark:border-[#B49559]/30 dark:from-[#292119] dark:via-[#211A14] dark:to-[#17120E]">
       <div className="absolute inset-x-4 top-4 z-20 flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#887050]/22 bg-white/92 px-3.5 py-1 text-[11px] font-semibold text-[#5F4D35]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#E02020]" />
@@ -224,7 +226,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     product={activeProduct}
                     lang={lang}
                     onInspect={onInspectProduct}
-                    theme="porcelain"
+                    theme={isDark ? 'dark' : 'porcelain'}
                     scrollReactive
                     roundedClass="rounded-[30px]"
                     heightClass="h-[300px] sm:h-[380px]"

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
@@ -25,6 +26,13 @@
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  html.dark {
+    background-color: #120e0b;
+    color: #faf4eb;
+    color-scheme: dark;
   }
 
   html[lang='en'],
@@ -46,6 +54,12 @@
     overflow-x: clip;
     background-color: #faf7f2;
     color: #1e1914;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  html.dark body {
+    background-color: #120e0b;
+    color: #faf4eb;
   }
 
   section[id] {
@@ -149,6 +163,243 @@ html[dir='rtl'] .editorial-heading {
     radial-gradient(circle at 20% 15%, rgba(224, 32, 32, 0.12) 0%, transparent 45%),
     radial-gradient(circle at 82% 72%, rgba(180, 149, 89, 0.14) 0%, transparent 50%),
     linear-gradient(180deg, #1b1511 0%, #231b15 52%, #17120e 100%);
+}
+
+/* Directional editorial scrims for CulinaryProductShowcase */
+.culinary-scrim-light-rtl {
+  background: linear-gradient(
+    to left,
+    rgba(252, 249, 243, 0.92) 0%,
+    rgba(250, 245, 236, 0.58) 36%,
+    rgba(26, 19, 14, 0.06) 72%
+  );
+}
+
+.culinary-scrim-light-ltr {
+  background: linear-gradient(
+    to right,
+    rgba(252, 249, 243, 0.92) 0%,
+    rgba(250, 245, 236, 0.58) 36%,
+    rgba(26, 19, 14, 0.06) 72%
+  );
+}
+
+.culinary-scrim-dark-rtl {
+  background: linear-gradient(
+    to left,
+    rgba(20, 15, 11, 0.88) 0%,
+    rgba(24, 18, 14, 0.54) 36%,
+    rgba(18, 14, 10, 0.08) 72%
+  );
+}
+
+.culinary-scrim-dark-ltr {
+  background: linear-gradient(
+    to right,
+    rgba(20, 15, 11, 0.88) 0%,
+    rgba(24, 18, 14, 0.54) 36%,
+    rgba(18, 14, 10, 0.08) 72%
+  );
+}
+
+html.dark .culinary-scrim-light-rtl {
+  background: linear-gradient(
+    to left,
+    rgba(20, 15, 11, 0.88) 0%,
+    rgba(24, 18, 14, 0.54) 36%,
+    rgba(18, 14, 10, 0.08) 72%
+  );
+}
+
+html.dark .culinary-scrim-light-ltr {
+  background: linear-gradient(
+    to right,
+    rgba(20, 15, 11, 0.88) 0%,
+    rgba(24, 18, 14, 0.54) 36%,
+    rgba(18, 14, 10, 0.08) 72%
+  );
+}
+
+/* ============================================================================
+   Warm Culinary Espresso & Gold Dark Mode (Fine-Dining Persian Aesthetic)
+   Applies consistently across Home, all 6 subpages, modals, inputs & footer
+   ============================================================================ */
+
+html.dark .apple-glass-nav {
+  background: rgba(24, 19, 15, 0.86);
+  border-color: rgba(180, 149, 89, 0.32);
+  box-shadow: 0 14px 40px -14px rgba(0, 0, 0, 0.6);
+}
+
+html.dark .apple-glass-nav-scrolled {
+  background: rgba(20, 15, 12, 0.96);
+  border-color: rgba(180, 149, 89, 0.42);
+  box-shadow: 0 20px 48px -16px rgba(0, 0, 0, 0.72);
+}
+
+html.dark .somayeh-drawer-surface {
+  background: rgba(24, 18, 14, 0.985);
+  border-color: rgba(180, 149, 89, 0.4);
+  box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.78);
+}
+
+html.dark .apple-card {
+  background-color: #1d1712;
+  border-color: rgba(180, 149, 89, 0.24);
+  box-shadow: 0 24px 56px -26px rgba(0, 0, 0, 0.62);
+}
+
+html.dark .apple-card-warm {
+  background-color: #251d17;
+  border-color: rgba(180, 149, 89, 0.28);
+  box-shadow: 0 20px 48px -24px rgba(0, 0, 0, 0.52);
+}
+
+html.dark .somayeh-text-gradient {
+  background: linear-gradient(118deg, #ff645c 0%, #f09054 54%, #edd18f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Semantic surface overrides across all pages & subpages */
+html.dark .bg-\[\#FAF7F2\] {
+  background-color: #120e0b;
+}
+
+html.dark .bg-\[\#FAF6EE\] {
+  background-color: #1b1510;
+}
+
+html.dark .bg-\[\#F4EFE7\] {
+  background-color: #18130f;
+}
+
+html.dark .bg-\[\#E9E1D3\] {
+  background-color: #2c231b;
+}
+
+html.dark .bg-\[\#FDF2F2\] {
+  background-color: rgba(224, 32, 32, 0.16);
+}
+
+html.dark .bg-white {
+  background-color: #1f1914;
+}
+
+html.dark .bg-white\/95,
+html.dark .bg-white\/92,
+html.dark .bg-white\/90,
+html.dark .bg-white\/88,
+html.dark .bg-white\/85 {
+  background-color: rgba(31, 25, 20, 0.92);
+}
+
+html.dark .bg-white\/70,
+html.dark .bg-white\/65 {
+  background-color: rgba(38, 30, 24, 0.72);
+}
+
+html.dark .hover\:bg-white:hover {
+  background-color: #2a221b;
+}
+
+html.dark .hover\:bg-white\/70:hover,
+html.dark .hover\:bg-white\/65:hover {
+  background-color: rgba(45, 36, 28, 0.75);
+}
+
+html.dark .hover\:bg-\[\#F4EFE7\]:hover {
+  background-color: #282019;
+}
+
+html.dark .hover\:bg-\[\#EFE7D8\]:hover {
+  background-color: #2f251d;
+}
+
+html.dark .hover\:bg-\[\#FDF2F2\]:hover {
+  background-color: rgba(224, 32, 32, 0.22);
+}
+
+/* Keep dark accent metric tiles elevated above dark page background */
+html.dark .bg-\[\#1E1914\] {
+  background-color: #2a211a;
+}
+
+/* Semantic ink & typography overrides with high AAA/AA contrast */
+html.dark .text-\[\#1E1914\] {
+  color: #faf4eb;
+}
+
+html.dark .text-\[\#1E1914\]\/85,
+html.dark .text-\[\#1E1914\]\/82,
+html.dark .text-\[\#1E1914\]\/78 {
+  color: rgba(250, 244, 235, 0.86);
+}
+
+html.dark .text-\[\#5C5042\] {
+  color: #d0c2b0;
+}
+
+html.dark .text-\[\#5F4D35\] {
+  color: #e4d4be;
+}
+
+html.dark .text-\[\#887050\],
+html.dark .text-\[\#8A6D3B\],
+html.dark .text-\[\#7A6038\],
+html.dark .text-\[\#8F6F36\],
+html.dark .text-\[\#9A7532\] {
+  color: #d8b878;
+}
+
+html.dark .text-\[\#E02020\] {
+  color: #ff5c54;
+}
+
+html.dark .hover\:text-\[\#1E1914\]:hover {
+  color: #ffffff;
+}
+
+html.dark .hover\:text-\[\#E02020\]:hover {
+  color: #ff6e66;
+}
+
+html.dark .group:hover .group-hover\:text-\[\#E02020\] {
+  color: #ff6e66;
+}
+
+/* Subtle dark borders & form controls */
+html.dark .border-\[\#887050\]\/16,
+html.dark .border-\[\#887050\]\/18,
+html.dark .border-\[\#887050\]\/20,
+html.dark .border-\[\#887050\]\/24,
+html.dark .border-\[\#887050\]\/25,
+html.dark .border-\[\#887050\]\/28,
+html.dark .border-\[\#887050\]\/30 {
+  border-color: rgba(180, 149, 89, 0.26);
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #17120e;
+  color: #faf4eb;
+  border-color: rgba(180, 149, 89, 0.32);
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #9e8c76;
+}
+
+/* Preserve food-safety badge icon tints neatly in dark mode */
+html.dark .bg-\[\#EEF6E8\] {
+  background-color: rgba(71, 122, 34, 0.24);
+}
+
+html.dark .text-\[\#477A22\] {
+  color: #8fd15c;
 }
 
 .apple-focus-ring:focus-visible {

@@ -35,6 +35,7 @@ const CareersPage = lazy(() =>
 );
 
 type ActivePage = 'home' | 'gallery' | 'catalog' | 'about' | 'recipes' | 'wiki' | 'careers';
+type ThemeMode = 'light' | 'dark';
 
 function pageFromHash(): ActivePage {
   if (typeof window === 'undefined') return 'home';
@@ -50,8 +51,28 @@ function pageFromHash(): ActivePage {
 export function App() {
   const [lang, setLang] = useState<Lang>('fa');
   const [page, setPage] = useState<ActivePage>(pageFromHash);
+  const [theme, setTheme] = useState<ThemeMode>(() =>
+    typeof window !== 'undefined' && document.documentElement.classList.contains('dark')
+      ? 'dark'
+      : 'light'
+  );
   const [selectedProductModal, setSelectedProductModal] = useState<ProductItem | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.toggle('dark', theme === 'dark');
+    html.style.colorScheme = theme;
+    try {
+      localStorage.setItem('somayeh-theme', theme);
+    } catch {
+      // ignore storage quota/privacy errors
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#120E0B' : '#FAF7F2');
+    }
+  }, [theme]);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -155,6 +176,8 @@ export function App() {
       <Navbar
         lang={lang}
         activePage={page}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         onSelectLang={setLang}
         onNavigate={navigateHomeSection}
         onOpenGallery={() => openSubPage('gallery', '#gallery-news')}
@@ -213,6 +236,7 @@ export function App() {
         <main>
           <HeroSection
             lang={lang}
+            isDark={theme === 'dark'}
             onInspectProduct={setSelectedProductModal}
             onNavigate={navigateHomeSection}
           />

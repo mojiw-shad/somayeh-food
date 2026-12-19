@@ -6,11 +6,21 @@ import {
   Check,
   ChevronDown,
   Menu,
+  Moon,
   Newspaper,
   ShoppingBag,
+  Sun,
   X,
 } from 'lucide-react';
 import { COPY, isRtl, Lang, LANGUAGES } from '../data/i18n';
+
+const THEME_TOGGLE_LABEL: Record<Lang, { toDark: string; toLight: string }> = {
+  fa: { toDark: 'حالت شب', toLight: 'حالت روز' },
+  en: { toDark: 'Dark mode', toLight: 'Light mode' },
+  ar: { toDark: 'الوضع الليلي', toLight: 'الوضع النهاري' },
+  ru: { toDark: 'Тёмная тема', toLight: 'Светлая тема' },
+  de: { toDark: 'Dunkelmodus', toLight: 'Hellmodus' },
+};
 
 const EXPLORE_LABEL: Record<Lang, string> = {
   fa: 'درباره سمیه',
@@ -87,6 +97,8 @@ const LangFlag: React.FC<{ code: Lang; className?: string }> = ({
 interface NavbarProps {
   lang: Lang;
   activePage: 'home' | 'gallery' | 'catalog' | 'about' | 'recipes' | 'wiki' | 'careers';
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
   onSelectLang: (lang: Lang) => void;
   onNavigate: (id: string) => void;
   onOpenGallery: () => void;
@@ -100,6 +112,8 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   lang,
   activePage,
+  theme,
+  onToggleTheme,
   onSelectLang,
   onNavigate,
   onOpenGallery,
@@ -377,6 +391,20 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Actions */}
           <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={theme === 'dark' ? THEME_TOGGLE_LABEL[lang].toLight : THEME_TOGGLE_LABEL[lang].toDark}
+              title={theme === 'dark' ? THEME_TOGGLE_LABEL[lang].toLight : THEME_TOGGLE_LABEL[lang].toDark}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#B49559]/40 bg-white/90 text-[#5F4D35] transition hover:border-[#B49559] hover:bg-[#EFE7D8] cursor-pointer"
+            >
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4 text-[#E6C275]" />
+              ) : (
+                <Moon className="h-4 w-4 text-[#5F4D35]" />
+              )}
+            </button>
+
             <div ref={langMenuRef} className="relative">
               <button
                 type="button"
@@ -489,28 +517,48 @@ export const Navbar: React.FC<NavbarProps> = ({
               })}
             </div>
 
-            <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[#B49559]/25 pt-3">
-              {LANGUAGES.map((item) => {
-                const active = item.code === lang;
-                return (
-                  <button
-                    key={item.code}
-                    type="button"
-                    onClick={() => {
-                      onSelectLang(item.code);
-                      setMobileOpen(false);
-                    }}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                      active
-                        ? 'bg-[#E02020] text-white'
-                        : 'border border-[#B49559]/35 bg-white text-[#5F4D35]'
-                    }`}
-                  >
-                    <LangFlag code={item.code} className="h-3 w-[18px]" />
-                    <span>{item.native}</span>
-                  </button>
-                );
-              })}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#B49559]/25 pt-3">
+              <div className="flex flex-wrap gap-1.5">
+                {LANGUAGES.map((item) => {
+                  const active = item.code === lang;
+                  return (
+                    <button
+                      key={item.code}
+                      type="button"
+                      onClick={() => {
+                        onSelectLang(item.code);
+                        setMobileOpen(false);
+                      }}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                        active
+                          ? 'bg-[#E02020] text-white'
+                          : 'border border-[#B49559]/35 bg-white text-[#5F4D35]'
+                      }`}
+                    >
+                      <LangFlag code={item.code} className="h-3 w-[18px]" />
+                      <span>{item.native}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#B49559]/40 bg-white px-3 py-1.5 text-xs font-semibold text-[#5F4D35] transition hover:bg-[#EFE7D8] cursor-pointer"
+              >
+                {theme === 'dark' ? (
+                  <>
+                    <Sun className="h-3.5 w-3.5 text-[#E6C275]" />
+                    <span>{THEME_TOGGLE_LABEL[lang].toLight}</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon className="h-3.5 w-3.5 text-[#5F4D35]" />
+                    <span>{THEME_TOGGLE_LABEL[lang].toDark}</span>
+                  </>
+                )}
+              </button>
             </div>
 
             <a

@@ -71,7 +71,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           <div className="flex flex-col gap-3 md:col-span-6">
             <div
               onClick={() => setZoomed((z) => !z)}
-              className="group relative flex h-[280px] sm:h-[330px] w-full items-center justify-center overflow-hidden rounded-[28px] border border-[#B49559]/24 bg-gradient-to-b from-white via-[#FDFBF7] to-[#F4EFE7] p-8 cursor-zoom-in"
+              className="group relative flex h-[280px] sm:h-[330px] w-full items-center justify-center overflow-hidden rounded-[28px] border border-[#B49559]/24 bg-gradient-to-b from-white via-[#FDFBF7] to-[#F4EFE7] dark:border-[#B49559]/32 dark:from-[#292119] dark:via-[#211A14] dark:to-[#17120E] p-8 cursor-zoom-in"
             >
               <button
                 type="button"

@@ -209,14 +209,17 @@ export const CulinaryProductShowcase: React.FC<CulinaryProductShowcaseProps> = (
           decoding="async"
           className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
         />
-        {/* Directional Editorial Split Scrim: cradles packshot on start edge while leaving plated food vivid & clear */}
+        {/* Directional Editorial Split Scrim: adapts automatically to Light/Dark mode via CSS */}
         <div
-          className="absolute inset-0"
-          style={{
-            background: dark
-              ? `linear-gradient(${rtl ? 'to left' : 'to right'}, rgba(20,15,11,0.86) 0%, rgba(24,18,14,0.52) 36%, rgba(18,14,10,0.08) 72%)`
-              : `linear-gradient(${rtl ? 'to left' : 'to right'}, rgba(252,249,243,0.92) 0%, rgba(250,245,236,0.58) 36%, rgba(26,19,14,0.06) 72%)`,
-          }}
+          className={`absolute inset-0 ${
+            dark
+              ? rtl
+                ? 'culinary-scrim-dark-rtl'
+                : 'culinary-scrim-dark-ltr'
+              : rtl
+                ? 'culinary-scrim-light-rtl'
+                : 'culinary-scrim-light-ltr'
+          }`}
         />
         {/* Bottom Culinary Caption Vignette */}
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#19130E]/82 via-[#19130E]/32 to-transparent" />
